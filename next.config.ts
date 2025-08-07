@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  /* config options here */
+const nextConfig = {
+  output: 'export',
+  // 기타 설정 유지
 };
 
 export default nextConfig;

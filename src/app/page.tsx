@@ -1,42 +1,170 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { FaArrowRight } from "react-icons/fa";
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-zinc-900 via-neutral-800 to-gray-900 text-white">
-      <header className="flex justify-between items-center px-10 py-6 border-b border-neutral-700">
-        <h1 className="text-2xl font-bold">seungsik company</h1>
-        <nav className="space-x-6">
-          <a href="#about" className="hover:underline">About</a>
-          <a href="#services" className="hover:underline">Services</a>
-          <a href="#contact" className="hover:underline">Contact</a>
-        </nav>
+    <div className="bg-black text-white min-h-screen">
+      <header className="fixed top-0 left-0 w-full bg-black bg-opacity-50 backdrop-blur-md z-10">
+        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
+          <h1 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-200 to-gray-500">
+            ABCD Company
+          </h1>
+          <nav className="hidden md:flex space-x-8">
+            <a href="#services" className="hover:text-gray-400">Services</a>
+            <a href="#about" className="hover:text-gray-400">About</a>
+            <a href="#contact" className="hover:text-gray-400">Contact</a>
+          </nav>
+        </div>
       </header>
 
-      <section className="text-center py-32 px-4">
-        <h2 className="text-5xl font-extrabold mb-6 bg-gradient-to-r from-white to-zinc-400 text-transparent bg-clip-text">
-          당신의 가능성을 현실로
-        </h2>
-        <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-          seungsik company는 창의성과 기술로 세상을 변화시키는 기업입니다.
-        </p>
-      </section>
-
-      <section id="services" className="py-20 bg-neutral-900 text-center">
-        <h3 className="text-3xl font-bold mb-12">Our Services</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-10">
-          {['기술 컨설팅', '웹 개발', '브랜딩 디자인'].map((service, idx) => (
-            <div
-              key={idx}
-              className="p-6 rounded-xl bg-gradient-to-br from-gray-800 to-neutral-700 hover:from-neutral-700 hover:to-gray-600 transition duration-300 shadow-lg"
+      <main className="pt-24">
+        <section
+          id="hero"
+          className="min-h-screen flex items-center justify-center text-center"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="container mx-auto px-6"
+          >
+            <h2 className="text-5xl md:text-7xl font-extrabold mb-4">
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-600">
+                Innovate. Create. Elevate.
+              </span>
+            </h2>
+            <p className="text-lg md:text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
+              ABCD Company is a leading provider of innovative solutions that
+              help businesses achieve their goals.
+            </p>
+            <a
+              href="#services"
+              className="inline-flex items-center px-8 py-4 bg-white text-black font-bold rounded-full hover:bg-gray-200 transition-colors"
             >
-              <h4 className="text-xl font-semibold mb-2">{service}</h4>
-              <p className="text-gray-300">전문성과 혁신을 바탕으로 최고의 결과를 제공합니다.</p>
-            </div>
-          ))}
-        </div>
-      </section>
+              Explore Our Services <FaArrowRight className="ml-2" />
+            </a>
+          </motion.div>
+        </section>
 
-      <footer className="text-center py-10 border-t border-neutral-700 text-sm text-gray-400">
-        © 2025 seungsik company. All rights reserved.
+        <section id="services" className="py-20">
+          <div className="container mx-auto px-6">
+            <motion.h3
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+              className="text-4xl font-bold text-center mb-12"
+            >
+              Our Services
+            </motion.h3>
+            <div className="grid md:grid-cols-3 gap-8">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                viewport={{ once: true }}
+                className="bg-gray-900 p-8 rounded-lg"
+              >
+                <h4 className="text-2xl font-bold mb-4">Web Development</h4>
+                <p className="text-gray-400">
+                  We build modern, responsive, and high-performing websites.
+                </p>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+                viewport={{ once: true }}
+                className="bg-gray-900 p-8 rounded-lg"
+              >
+                <h4 className="text-2xl font-bold mb-4">Mobile App Development</h4>
+                <p className="text-gray-400">
+                  We create native and cross-platform mobile applications.
+                </p>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.6 }}
+                viewport={{ once: true }}
+                className="bg-gray-900 p-8 rounded-lg"
+              >
+                <h4 className="text-2xl font-bold mb-4">UI/UX Design</h4>
+                <p className="text-gray-400">
+                  We design intuitive and engaging user interfaces.
+                </p>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="py-20 bg-gray-900">
+          <div className="container mx-auto px-6">
+            <motion.h3
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+              className="text-4xl font-bold text-center mb-12"
+            >
+              About Us
+            </motion.h3>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="text-lg text-gray-400 max-w-3xl mx-auto text-center"
+            >
+              Founded in 2024, ABCD Company has been at the forefront of
+              digital innovation. Our team of experts is dedicated to
+              delivering cutting-edge solutions that drive success for our
+              clients.
+            </motion.p>
+          </div>
+        </section>
+
+        <section id="contact" className="py-20">
+          <div className="container mx-auto px-6 text-center">
+            <motion.h3
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+              className="text-4xl font-bold mb-4"
+            >
+              Contact Us
+            </motion.h3>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="text-lg text-gray-400 mb-8"
+            >
+              Have a project in mind? We'd love to hear from you.
+            </motion.p>
+            <motion.a
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              viewport={{ once: true }}
+              href="mailto:contact@abcd.com"
+              className="inline-flex items-center px-8 py-4 bg-white text-black font-bold rounded-full hover:bg-gray-200 transition-colors"
+            >
+              Get in Touch
+            </motion.a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-gray-900 py-8">
+        <div className="container mx-auto px-6 text-center text-gray-500">
+          <p>&copy; 2024 ABCD Company. All rights reserved.</p>
+        </div>
       </footer>
-    </main>
+    </div>
   );
 }
